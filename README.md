@@ -139,11 +139,11 @@ _Screenshots use the bundled sample questions._
 
 I used Code0 as an AI coding assistant while developing a QuantDrill and Quiz application for my personal learning and practice. I used it to speed up development, generate code suggestions, debug errors, improve existing implementations, and understand different technical approaches. I also used it to review API structures, frontend components, database operations, and test cases. I reviewed and modified the generated code to ensure it matched my requirements.
 
-Write 1–2 paragraphs covering: where Code0 helped most (understanding the codebase, generating components or endpoints, debugging, refactoring, tests), where its output was wrong or needed changing, and how you checked its work (running the tests, reading the diff, trying the feature in the browser).
+
 
 ## 9. Tasks where I used Code0
 
-> **TODO: list 3–5 real tasks.** Use this format for each.
+
 
 Backend API Development: Used Code0 to create and improve REST APIs using Node.js, Express 5, and MongoDB with Mongoose.
 
