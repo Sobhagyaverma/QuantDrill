@@ -145,20 +145,20 @@ I used Code0 as an AI coding assistant while developing a QuantDrill and Quiz ap
 
 
 
-Backend API Development: Used Code0 to create and improve REST APIs using Node.js, Express 5, and MongoDB with Mongoose.
+1) Backend API Development: Used Code0 to create and improve REST APIs using Node.js, Express 5, and MongoDB with Mongoose.
 
 
 
-Input Validation: Used Code0 to implement request validation with Zod, handle invalid user inputs, and improve error handling across backend APIs.
+2) Input Validation: Used Code0 to implement request validation with Zod, handle invalid user inputs, and improve error handling across backend APIs.
 
 
 
-Frontend Development: Used it to build React components for quizzes, question navigation, answer selection, and displaying mathematical expressions using KaTeX.
+3) Frontend Development: Used it to build React components for quizzes, question navigation, answer selection, and displaying mathematical expressions using KaTeX.
 
 
 
-Debugging: Used it to identify and resolve frontend-backend integration issues, API errors, and database-related bugs.
+4) Debugging: Used it to identify and resolve frontend-backend integration issues, API errors, and database-related bugs.
 
 
 
-Testing: Used it to write and improve automated tests using Node.js's built-in test runner, Supertest, and mongodb-memory-server.
+5) Testing: Used it to write and improve automated tests using Node.js's built-in test runner, Supertest, and mongodb-memory-server.
