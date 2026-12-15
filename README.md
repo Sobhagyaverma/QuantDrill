@@ -137,7 +137,7 @@ _Screenshots use the bundled sample questions._
 
 ## 8. AI development experience (Code0)
 
-> **TODO before submitting: replace this section with your own account.** It must come from your real Code0 sessions. Do not leave this placeholder in the repo.
+I used Code0 as an AI coding assistant while developing a QuantDrill and Quiz application for my personal learning and practice. I used it to speed up development, generate code suggestions, debug errors, improve existing implementations, and understand different technical approaches. I also used it to review API structures, frontend components, database operations, and test cases. I reviewed and modified the generated code to ensure it matched my requirements.
 
 Write 1–2 paragraphs covering: where Code0 helped most (understanding the codebase, generating components or endpoints, debugging, refactoring, tests), where its output was wrong or needed changing, and how you checked its work (running the tests, reading the diff, trying the feature in the browser).
 
@@ -145,9 +145,20 @@ Write 1–2 paragraphs covering: where Code0 helped most (understanding the code
 
 > **TODO: list 3–5 real tasks.** Use this format for each.
 
-1. **Task:** _what you asked Code0 to do_
-   - **How it helped:** _what it produced_
-   - **What I verified myself:** _tests you ran, behaviour you checked, changes you made to its output_
-   - **Outcome:** _what shipped_
-2. **Task:** …
-3. **Task:** …
+Backend API Development: Used Code0 to create and improve REST APIs using Node.js, Express 5, and MongoDB with Mongoose.
+
+
+
+Input Validation: Used Code0 to implement request validation with Zod, handle invalid user inputs, and improve error handling across backend APIs.
+
+
+
+Frontend Development: Used it to build React components for quizzes, question navigation, answer selection, and displaying mathematical expressions using KaTeX.
+
+
+
+Debugging: Used it to identify and resolve frontend-backend integration issues, API errors, and database-related bugs.
+
+
+
+Testing: Used it to write and improve automated tests using Node.js's built-in test runner, Supertest, and mongodb-memory-server.
