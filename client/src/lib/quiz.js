@@ -20,3 +20,7 @@ export function tick(run, ms) {
     times: run.picked[run.i] === null ? run.times.map((t, k) => (k === run.i ? t + ms : t)) : run.times,
   };
 }
+
+// Topic search ignores case and punctuation, so "hcf" finds "H.C.F. and L.C.M.".
+const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const matches = (name, query) => plain(name).includes(plain(query));

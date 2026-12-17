@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answered, correct, state, clock, resume, tick } from './quiz.js';
+import { answered, correct, state, clock, resume, tick, matches } from './quiz.js';
 
 const run = (picked, extra = {}) => ({
   list: [{ answer: 0 }, { answer: 1 }, { answer: 2 }], picked, times: [0, 0, 0], total: 0, i: 0, paused: false, ...extra,
@@ -34,4 +34,11 @@ test('tick: question clock stops on answer, module clock on completion, both sto
   assert.equal(tick(finished, 100), finished);
   const paused = run([null, null, null], { paused: true });
   assert.equal(tick(paused, 100), paused);
+});
+
+test('topic search ignores case and punctuation', () => {
+  assert.ok(matches('H.C.F. and L.C.M.', 'hcf'));
+  assert.ok(matches('Profit and Loss', 'LOSS'));
+  assert.ok(matches('Area', ''));
+  assert.ok(!matches('Area', 'train'));
 });

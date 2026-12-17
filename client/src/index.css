@@ -137,28 +137,46 @@
   .ring h1 { font: 700 56px/1 var(--digits); }
   .result { display: flex; flex-direction: column; align-items: center; text-align: center; padding-block: 40px; }
 
+  .search { flex: none; width: 100%; min-width: 0; margin-bottom: 4px; }
+  .topics { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 160px; overflow-y: auto; }
+  .topics p { padding: 4px 12px; font-size: 13px; }
+
+  /* tablet and phone: one column quiz, Previous and Next under the question */
   @media (max-width: 1000px) {
     .quiz { grid-template-columns: minmax(0, 1fr); }
-    .question { min-height: 0; }
-    aside { position: static; }
-    .palette { grid-template-columns: repeat(10, 1fr); }
-  }
-  @media (max-width: 640px) {
-    /* phone: topics become one swipeable row above the page */
-    #root { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 8px; }
-    nav { flex-direction: row; min-width: 0; max-height: none; overflow-x: auto; position: static; }
-    nav button { white-space: nowrap; }
-    nav strong, nav hr { display: none; }
-    .panel { padding: 14px; }
-    .question { padding-inline: 14px; }
+    .question { min-height: 0; padding-inline: 20px; }
     .turn { display: flex; gap: 8px; margin-top: auto; }
     .edge { position: static; flex: 1; width: auto; }
     .edge button { position: static; height: 64px; }
-    .ask { padding: 14px; }
-    .letters .option { min-width: 56px; }
-    .ask { flex-direction: column-reverse; gap: 8px; }
+    aside { position: static; }
+    .palette { grid-template-columns: repeat(10, 1fr); }
+  }
+  /* fingers need bigger targets than a mouse */
+  @media (pointer: coarse) {
+    button { min-height: 44px; }
+    input:not([type=checkbox], [type=file]) { font-size: 16px; /* smaller makes iOS zoom the page */ }
+    .picks input { width: 20px; height: 20px; }
+  }
+  @media (max-width: 640px) {
+    /* phone: actions on top, then search, then topics as one swipeable row */
+    #root { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 8px; gap: 8px; }
+    nav { flex-direction: row; flex-wrap: wrap; min-width: 0; max-height: none; overflow: visible; position: static; }
+    nav strong, nav hr, nav .who { display: none; }
+    nav button { white-space: nowrap; border-color: var(--line); }
+    nav .logout { margin-left: auto; }
+    .search { order: 1; margin: 0; }
+    .topics { order: 2; flex: 0 0 100%; flex-direction: row; min-height: 0; overflow-x: auto; padding-bottom: 4px; }
+    .topics p { white-space: nowrap; }
+    h1 { font-size: 22px; }
+    .panel { padding: 14px; }
+    .progress { width: 100%; min-width: 0; }
+    .row { grid-template-columns: 18px minmax(0, 1fr) 48px 48px 8px; gap: 8px; padding: 14px 10px; }
+    .question { padding-inline: 10px; }
+    .ask { flex-direction: column-reverse; gap: 8px; padding: 10px; }
     .qtime { align-self: flex-end; }
+    .letters .option { min-width: 56px; padding-inline: 8px; }
     .palette { grid-template-columns: repeat(5, 1fr); }
+    .picks { grid-template-columns: minmax(0, 1fr); }
   }
 
   /* login */

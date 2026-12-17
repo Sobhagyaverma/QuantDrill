@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, setToken } from './api.js';
-import { resume } from './lib/quiz.js';
+import { matches, resume } from './lib/quiz.js';
 import Auth from './components/Auth.jsx';
 import Home from './components/Home.jsx';
 import Mixed from './components/Mixed.jsx';
@@ -19,6 +19,7 @@ export default function App() {
   const [session, setSession] = useState(null); // a running quiz
   const [result, setResult] = useState(null); // a finished run
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
   const loadProgress = useCallback(() => api('/progress'), []);
 
   useEffect(() => {
@@ -57,6 +58,7 @@ export default function App() {
   if (!user) return <Auth onLogin={setUser} />;
 
   const current = topics.find((t) => t.topic === page);
+  const shown = topics.filter(({ topic }) => matches(topic, query));
   const finish = (run) => { setSession(null); setResult({ run, from: session }); };
 
   let body;
@@ -81,12 +83,18 @@ export default function App() {
           <button key={name} aria-current={!session && !result && page === name ? 'page' : undefined} onClick={() => go(name)}>{name}</button>
         ))}
         <hr />
-        {topics.map(({ topic }) => (
-          <button key={topic} aria-current={!session && !result && page === topic ? 'page' : undefined} onClick={() => go(topic)}>{topic}</button>
-        ))}
+        <input type="search" className="search" placeholder="Search topics" aria-label="Search topics" value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && query && shown.length) { go(shown[0].topic); e.target.blur(); } }} />
+        <div className="topics">
+          {shown.map(({ topic }) => (
+            <button key={topic} aria-current={!session && !result && page === topic ? 'page' : undefined} onClick={() => go(topic)}>{topic}</button>
+          ))}
+          {!shown.length && topics.length > 0 && <p className="muted">No topic matches.</p>}
+        </div>
         <hr />
         <span className="who">{user.name}</span>
-        <button onClick={logout}>Log out</button>
+        <button className="logout" onClick={logout}>Log out</button>
       </nav>
       <main>
         {error && !session && page !== MIXED && <p className="error" role="alert">{error}</p>}
