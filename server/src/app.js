@@ -15,5 +15,7 @@ app.use('/questions', express.static(path.join(QUESTIONS_DIR, 'questions'))); //
 app.use('/api/auth', authRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api', quizRoutes);
+// the built website (client/dist), so one host serves both; in dev Vite serves it instead
+app.use(express.static(path.join(import.meta.dirname, '../../client/dist')));
 app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
 app.use(errorHandler);

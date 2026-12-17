@@ -1,0 +1,16 @@
+# Render blueprint: one free web service that serves the API and the website.
+services:
+  - type: web
+    name: quantdrill
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server run seed
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false # paste the Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22"
