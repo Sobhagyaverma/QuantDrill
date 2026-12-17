@@ -12,5 +12,7 @@ services:
         sync: false # paste the Atlas connection string in the Render dashboard
       - key: JWT_SECRET
         generateValue: true
+      - key: ALLOWED_EMAIL
+        sync: false # only this email can sign up and log in
       - key: NODE_VERSION
         value: "22"

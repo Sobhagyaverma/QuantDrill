@@ -1,7 +1,15 @@
 let token = localStorage.getItem('token');
 
+// the same token as a cookie, because <img> requests for question pictures cannot send a header
+const setCookie = (t) => {
+  const secure = location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `token=${t || ''}; path=/questions; max-age=${t ? 604800 : 0}; SameSite=Strict${secure}`;
+};
+if (token) setCookie(token);
+
 export const setToken = (t) => {
   token = t;
+  setCookie(t);
   if (t) localStorage.setItem('token', t);
   else localStorage.removeItem('token');
 };
